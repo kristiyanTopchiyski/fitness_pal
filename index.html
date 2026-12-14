@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="Fitness Pal — твоята тренировка и хранене на едно място.">
+  <title>Fitness Pal — Тренирай умно</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Fitness Pal начало"><span class="brand-mark">fp</span><span>fitness<span class="brand-light">pal</span></span></a>
+      <div class="side-label">ТВОЯТА ЗОНА</div>
+      <nav class="main-nav" aria-label="Основна навигация">
+        <button class="nav-link active" data-view="workout"><span class="nav-icon">◫</span> Тренировки</button>
+        <button class="nav-link" data-view="nutrition"><span class="nav-icon">◉</span> Хранене</button>
+        <button class="nav-link" data-view="progress"><span class="nav-icon">↗</span> Прогрес</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="mini-avatar">👟</div><div><strong>Твоят профил</strong><small>Пробна версия</small></div><span class="more">···</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">fp</span> fitness<span class="brand-light">pal</span></div><div class="topbar-date" id="todayLabel"></div><button class="profile-button" aria-label="Профил">👤</button></header>
+      <div class="content-wrap">
+        <section class="view active" id="workoutView">
+          <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> ТВОЯТА СЕДМИЦА</div><h1>Време е да <span>тренираш.</span></h1><p class="muted">Малките стъпки водят до големи резултати.</p></div><div class="streak"><span>🔥</span><div><strong id="streakCount">0 дни</strong><small>серия тренировки</small></div></div></div>
+          <div class="week-strip" id="weekStrip" aria-label="Избери ден"></div>
+          <section class="workout-summary"><div><div class="eyebrow">ДНЕС В ПРОГРАМАТА</div><h2 id="dayTitle">Рамене и корем</h2><p id="dayMeta">6 упражнения <span>·</span> около 50 мин</p></div><div class="summary-ring"><div><strong id="doneCount">0/6</strong><small>готово</small></div></div></section>
+          <div class="section-heading"><div><h2>Твоите упражнения</h2><p class="muted">Запиши тежестта и отбележи сериите.</p></div><button id="addExercise" class="text-button">＋ Добави</button></div>
+          <div id="exerciseList" class="exercise-list"></div>
+        </section>
+
+        <section class="view" id="nutritionView">
+          <div class="eyebrow"><span class="live-dot"></span> ГОРИВО ЗА ДЕНЯ</div><h1>Храни се <span>с умисъл.</span></h1><p class="muted page-intro">Записвай храната си и следи дневната цел.</p>
+          <div class="nutrition-hero"><div><div class="eyebrow">КАЛОРИИ ДНЕС</div><div class="calorie-number"><strong id="caloriesEaten">0</strong><span> / </span><span id="calorieGoal">2200</span></div><p class="muted">kcal при ориентировъчна дневна цел</p></div><div class="calorie-track"><div id="calorieBar"></div></div><button class="goal-edit" id="editGoal">Промени целта ↗</button></div>
+          <div class="macro-grid"><div class="macro-card"><span class="macro-dot protein"></span><small>ПРОТЕИН</small><strong id="proteinTotal">0 г</strong><div class="macro-track"><i id="proteinBar"></i></div></div><div class="macro-card"><span class="macro-dot carbs"></span><small>ВЪГЛЕХИДРАТИ</small><strong id="carbsTotal">0 г</strong><div class="macro-track"><i id="carbsBar"></i></div></div><div class="macro-card"><span class="macro-dot fats"></span><small>МАЗНИНИ</small><strong id="fatsTotal">0 г</strong><div class="macro-track"><i id="fatsBar"></i></div></div></div>
+          <div class="section-heading"><div><h2>Хранене</h2><p class="muted">Добави ястие и хранителните стойности.</p></div><button id="addMeal" class="text-button">＋ Добави храна</button></div><div id="mealList" class="meal-list"></div>
+          <div class="note-card">✳️ <span>Дневната цел е ориентир. Реалните калорийни нужди са индивидуални.</span></div>
+        </section>
+
+        <section class="view" id="progressView">
+          <div class="eyebrow"><span class="live-dot"></span> ПОГЛЕД НАЗАД</div><h1>Твоят <span>прогрес.</span></h1><p class="muted page-intro">Последователността е най-добрата програма.</p>
+          <div class="progress-grid"><div class="progress-card"><small>ТРЕНИРОВКИ ТАЗИ СЕДМИЦА</small><strong id="weeklyWorkouts">0</strong><span>отбелязани дни</span></div><div class="progress-card"><small>УПРАЖНЕНИЯ ЗАВЪРШЕНИ</small><strong id="weeklyExercises">0</strong><span>тази седмица</span></div><div class="progress-card"><small>КАЛОРИИ ДНЕС</small><strong id="progressCalories">0</strong><span>kcal записани</span></div></div>
+          <div class="note-card">🌱 <span>Това е твой личен дневник. Данните от тестовата версия се пазят само в този браузър.</span></div>
+        </section>
+        <footer>FITNESS PAL <span>·</span> ТЕСТОВА ВЕРСИЯ <span class="footer-dot">●</span></footer>
+      </div>
+    </main>
+    <nav class="mobile-nav" aria-label="Навигация"><button class="mobile-link active" data-view="workout"><span>◫</span>Тренировки</button><button class="mobile-link" data-view="nutrition"><span>◉</span>Хранене</button><button class="mobile-link" data-view="progress"><span>↗</span>Прогрес</button></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js');</script>
+</body>
+</html>
