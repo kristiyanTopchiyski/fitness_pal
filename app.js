@@ -29,3 +29,41 @@ document.querySelector('#addExercise').onclick=()=>showToast('Каталогът
 document.querySelector('#addMeal').onclick=()=>{const name=prompt('Какво хапна?');if(!name?.trim())return;const k=prompt('Калории (kcal):','400');if(k===null)return;const p=prompt('Протеин (г):','25');if(p===null)return;const c=prompt('Въглехидрати (г):','40');if(c===null)return;const f=prompt('Мазнини (г):','12');if(f===null)return;state.meals.push({name:name.trim(),k:Number(k)||0,p:Number(p)||0,c:Number(c)||0,f:Number(f)||0});save();showToast('Храната е записана.')};
 document.querySelector('#editGoal').onclick=()=>{const n=prompt('Дневна калорийна цел (kcal):',String(state.goal));if(n!==null&&Number(n)>0){state.goal=Math.round(Number(n));save()}};
 render();
+
+// Test content: two preview slots per exercise, reusing the video supplied for the prototype.
+function renderWorkout(){
+  const plan=dayPlans[state.selectedDay];
+  document.querySelector('#dayTitle').textContent=plan.name;
+  document.querySelector('#dayMeta').innerHTML=`${plan.items.length} упражнения <span>·</span> около ${plan.items.length*8} мин`;
+  let count=0;
+  document.querySelector('#exerciseList').innerHTML=plan.items.map(([name,detail,base],i)=>{
+    const key=keyFor(state.selectedDay,i);
+    const weight=state.weights[key]??base;
+    const done=!!state.done[key];
+    if(done)count++;
+    const saved=state.videos[key];
+    const savedVideos=Array.isArray(saved)?saved:(saved?[saved]:[]);
+    const videos=['https://www.youtube.com/embed/aiFLrtjTwXg','https://www.youtube.com/embed/aiFLrtjTwXg',...savedVideos.filter(url=>videoId(url)!=='aiFLrtjTwXg')];
+    const players=videos.map((url,n)=>{
+      const id=videoId(url);
+      return id?`<details class="video-details"><summary>▶ Тестово видео ${n+1}</summary><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Тестово видео ${n+1}: ${safe(name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></details>`:'';
+    }).join('');
+    return `<article class="exercise-card"><div class="exercise-main"><div class="exercise-index">${String(i+1).padStart(2,'0')}</div><div class="exercise-info"><strong>${safe(name)}</strong><small>${detail}</small></div><label class="exercise-load"><input aria-label="Работна тежест за ${safe(name)}" type="number" min="0" step="0.5" value="${safe(weight)}" data-weight="${i}"><span>кг</span></label><input class="exercise-check" type="checkbox" aria-label="Отбележи ${safe(name)} като готово" data-done="${i}" ${done?'checked':''}></div><div class="video-row">${players}<button class="video-input" data-video="${i}">＋ Добави линк</button></div></article>`;
+  }).join('');
+  document.querySelector('#doneCount').textContent=`${count}/${plan.items.length}`;
+  document.querySelector('#streakCount').textContent=`${Object.values(state.done).filter(Boolean).length?1:0} дни`;
+  document.querySelectorAll('[data-weight]').forEach(x=>x.onchange=()=>{state.weights[keyFor(state.selectedDay,Number(x.dataset.weight))]=x.value;localStorage.setItem(STORE,JSON.stringify(state))});
+  document.querySelectorAll('[data-done]').forEach(x=>x.onchange=()=>{state.done[keyFor(state.selectedDay,Number(x.dataset.done))]=x.checked;save()});
+  document.querySelectorAll('[data-video]').forEach(x=>x.onclick=()=>{
+    const key=keyFor(state.selectedDay,Number(x.dataset.video));
+    const raw=prompt('Постави линк към YouTube видео или Shorts:','https://www.youtube.com/shorts/');
+    if(raw===null)return;
+    const id=videoId(raw.trim());
+    if(!id){showToast('Не разпознах YouTube линка.');return}
+    const saved=state.videos[key];
+    const savedVideos=Array.isArray(saved)?saved:(saved?[saved]:[]);
+    state.videos[key]=savedVideos.filter(url=>videoId(url)!=='aiFLrtjTwXg').concat(`https://www.youtube.com/watch?v=${id}`);
+    save();
+    showToast('Видеото е добавено.');
+  });
+}
